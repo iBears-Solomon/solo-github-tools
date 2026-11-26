@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Solo GitHub Tools",
+  "version": "0.5.0",
+  "description": "PR 說明裡的圖片以 GLightbox 在頁內放大，ClickUp 連結開在 Chrome 側邊欄，其他連結一律另開分頁。",
+  "permissions": ["sidePanel", "declarativeNetRequest"],
+  "host_permissions": ["https://*.clickup.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["vendor/glightbox.min.js", "content.js"],
+      "css": ["vendor/glightbox.min.css", "content.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

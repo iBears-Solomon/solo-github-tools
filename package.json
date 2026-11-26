@@ -1,0 +1,13 @@
+{
+  "name": "solo-github-tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub PR 說明圖片 GLightbox 放大、連結另開分頁的 Chrome 插件",
+  "scripts": {
+    "test": "node tests/e2e.js && node tests/sidepanel.js"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  },
+  "license": "MIT"
+}
