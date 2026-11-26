@@ -45,7 +45,7 @@ Cmd／Ctrl／Shift／Alt＋點擊與中鍵點擊維持瀏覽器原生行為。�
 2. 「載入未封裝項目」→ 選這個資料夾。
 3. 重新整理已開啟的 GitHub 分頁。
 
-更新程式後在擴充功能卡片按重新載入，再重新整理 GitHub 分頁。
+更新程式後在擴充功能卡片按重新載入，再重新整理 GitHub 分頁。重新載入前已開啟、尚未重新整理的分頁，插件功能會暫停（點擊回到 GitHub 原本行為），不會報錯。
 
 ## 權限
 
@@ -71,6 +71,7 @@ Cmd／Ctrl／Shift／Alt＋點擊與中鍵點擊維持瀏覽器原生行為。�
 | `vendor/glightbox.min.{js,css}` | GLightbox 3.3.1（npm 取得，MIT，見 `vendor/LICENSE.md`），打包在插件內不走 CDN |
 | `tests/e2e.js` | Playwright 實測（載入插件、對公開 PR 驗證圖片、連結與 SPA 換頁） |
 | `tests/settings.js` | Playwright 實測設定開關：關閉後恢復 GitHub 原本行為、設定保存、重新開啟 |
+| `tests/reload.js` | Playwright 實測插件重新載入後，已開啟分頁點擊不丟錯並交回 GitHub 原本行為 |
 | `tests/sidepanel.js` | Playwright 實測側邊欄頁可嵌入 ClickUp（含框架內自行換頁）、點連結送出開側邊欄訊息（側邊欄本身無法在 Playwright 開啟） |
 
 ## 選取器

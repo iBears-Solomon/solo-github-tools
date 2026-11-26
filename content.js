@@ -128,8 +128,26 @@
 		}
 	}
 
+	// 插件在 chrome://extensions 重新載入或移除後，已開啟分頁裡的舊 content script 仍在執行，
+	// 但 chrome.runtime 已失效，呼叫任何 chrome.* API 都會丟出 Extension context invalidated
+	function isExtensionContextValid() {
+		try {
+			return Boolean(chrome.runtime?.id);
+		} catch {
+			return false;
+		}
+	}
+
 	// 掛在 window 的 capture 階段，比 GitHub 自己在 document 上的導覽處理更早執行
-	window.addEventListener('click', event => {
+	window.addEventListener('click', function onClick(event) {
+		if (!isExtensionContextValid()) {
+			// 不再攔截點擊，交回 GitHub 原本行為；重新整理頁面後會載入新版
+			window.removeEventListener('click', onClick, true);
+			document.documentElement.classList.add('solo-image-lightbox-off');
+
+			return;
+		}
+
 		if (event.defaultPrevented || isModifiedClick(event) || !(event.target instanceof Element)) {
 			return;
 		}
