@@ -4,7 +4,7 @@
   "private": true,
   "description": "GitHub PR 說明圖片 GLightbox 放大、連結另開分頁的 Chrome 插件",
   "scripts": {
-    "test": "node tests/e2e.js && node tests/sidepanel.js"
+    "test": "node tests/e2e.js && node tests/sidepanel.js && node tests/settings.js"
   },
   "devDependencies": {
     "playwright": "1.49.1"

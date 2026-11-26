@@ -1,6 +1,6 @@
 /* PR 說明裡可放大的圖片顯示放大鏡游標（新版 React 頁與舊版頁） */
-section:has([data-telemetry-action^='pull_requests.description.']) .markdown-body a > img,
-[id^='pullrequest-'] .js-comment-body a > img {
+:root:not(.solo-image-lightbox-off) section:has([data-telemetry-action^='pull_requests.description.']) .markdown-body a > img,
+:root:not(.solo-image-lightbox-off) [id^='pullrequest-'] .js-comment-body a > img {
 	cursor: zoom-in;
 }
 

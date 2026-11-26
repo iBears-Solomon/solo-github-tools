@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8">
+	<title>Solo GitHub Tools</title>
+	<style>
+		body { width: 280px; margin: 0; padding: 12px 14px; background: #fff; color: #1f2328; font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+		h1 { margin: 0 0 10px; font-size: 14px; }
+		.row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #d1d9e0; cursor: pointer; }
+		.text { flex: 1; }
+		.label { display: block; font-weight: 600; }
+		.hint { display: block; margin-top: 2px; color: #59636e; font-size: 12px; }
+		.switch { position: relative; width: 36px; height: 20px; flex: none; }
+		.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+		.track { position: absolute; inset: 0; border-radius: 10px; background: #d1d9e0; transition: background 0.15s; pointer-events: none; }
+		.track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); transition: transform 0.15s; }
+		.switch input:checked + .track { background: #1f883d; }
+		.switch input:checked + .track::after { transform: translateX(16px); }
+		.switch input:focus-visible + .track { outline: 2px solid #0969da; outline-offset: 2px; }
+		.note { margin: 8px 0 0; color: #59636e; font-size: 12px; }
+	</style>
+</head>
+<body>
+	<h1>Solo GitHub Tools</h1>
+	<label class="row">
+		<span class="text">
+			<span class="label">圖片放大</span>
+			<span class="hint">點 PR 說明裡的圖片，在頁內以 lightbox 放大</span>
+		</span>
+		<span class="switch">
+			<input type="checkbox" id="imageLightbox" role="switch">
+			<span class="track"></span>
+		</span>
+	</label>
+	<label class="row">
+		<span class="text">
+			<span class="label">連結開啟方式</span>
+			<span class="hint">ClickUp 連結開在側邊欄，其他連結另開分頁</span>
+		</span>
+		<span class="switch">
+			<input type="checkbox" id="linkHandling" role="switch">
+			<span class="track"></span>
+		</span>
+	</label>
+	<p class="note">關閉後即時生效，GitHub 頁面維持原本的行為。</p>
+	<script src="settings.js"></script>
+	<script src="popup.js"></script>
+</body>
+</html>

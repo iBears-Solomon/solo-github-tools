@@ -19,6 +19,8 @@
 	const GENERIC_ALT = /^image(?: \(\d+\))?$/i;
 
 	let lightbox = null;
+	// 設定載入前先用預設值（全部開啟），避免頁面剛載入時點擊沒反應
+	let settings = { ...globalThis.SoloSettings.DEFAULTS };
 
 	function getPrBody() {
 		if (!PR_PATH.test(location.pathname)) {
@@ -140,14 +142,23 @@
 
 		const img = event.target.closest('img');
 
-		if (img && handleImageClick(event, prBody, img)) {
+		if (settings.imageLightbox && img && handleImageClick(event, prBody, img)) {
 			return;
 		}
 
 		const anchor = event.target.closest('a[href]');
 
-		if (anchor && prBody.contains(anchor)) {
+		if (settings.linkHandling && anchor && prBody.contains(anchor)) {
 			handleLinkClick(event, anchor);
 		}
 	}, true);
+
+	// 圖片放大關閉時，content.css 的放大鏡游標也跟著拿掉
+	function applySettings(next) {
+		settings = next;
+		document.documentElement.classList.toggle('solo-image-lightbox-off', !settings.imageLightbox);
+	}
+
+	globalThis.SoloSettings.load().then(applySettings);
+	globalThis.SoloSettings.onChange(applySettings);
 })();
