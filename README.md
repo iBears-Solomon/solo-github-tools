@@ -8,6 +8,24 @@ Chrome 插件（Manifest V3），只作用在 GitHub PR 的 Conversation 頁「P
 
 Cmd／Ctrl／Shift／Alt＋點擊與中鍵點擊維持瀏覽器原生行為。其他留言、review、Files changed 頁不受影響。
 
+## 畫面
+
+> 截圖中的帳號、頭像、repo 名稱、PR 標題與 ClickUp 內容皆已打碼。
+
+### ClickUp 連結開在 Chrome 側邊欄
+
+![ClickUp 連結開在 Chrome 側邊欄](docs/screenshots/clickup-side-panel.png)
+
+### PR 說明圖片以 GLightbox 放大
+
+| 點擊前 | 開啟 lightbox | 切到下一張 |
+|---|---|---|
+| ![點擊前](docs/screenshots/lightbox-before.png) | ![開啟 lightbox](docs/screenshots/lightbox-open.png) | ![切到下一張](docs/screenshots/lightbox-next.png) |
+
+### 側邊欄嵌入 ClickUp（未登入時顯示登入頁）
+
+![側邊欄嵌入 ClickUp](docs/screenshots/side-panel-clickup-login.png)
+
 ## 安裝
 
 1. Chrome 開 `chrome://extensions`，右上角打開「開發人員模式」。
