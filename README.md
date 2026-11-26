@@ -26,6 +26,10 @@ Cmd／Ctrl／Shift／Alt＋點擊與中鍵點擊維持瀏覽器原生行為。�
 
 ![側邊欄嵌入 ClickUp](docs/screenshots/side-panel-clickup-login.png)
 
+## 支援版本
+
+目前確定支援 Chrome 158.0.8127.37（正式版本）（arm64），其他版本尚未驗證。
+
 ## 安裝
 
 1. Chrome 開 `chrome://extensions`，右上角打開「開發人員模式」。
