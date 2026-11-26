@@ -75,3 +75,7 @@ npm test
 ```
 
 截圖輸出在 `tests/shots/`。
+
+## 授權
+
+MIT，見 [LICENSE](LICENSE)。內含的 GLightbox 亦為 MIT（見 `vendor/LICENSE.md`）。
